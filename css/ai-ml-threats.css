@@ -1,0 +1,202 @@
+#ai-ml-threat-fundamentals .ai-threat-intro {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--orange);
+  background: #f8f7fc;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-core {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border: 1px solid #dedbea;
+  border-left: 4px solid var(--orange);
+  background: #fff;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-core > p:not(.lesson-note) {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-core-label {
+  margin: 0 0 6px !important;
+  color: var(--green) !important;
+  font-size: 10px !important;
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-core .lesson-note {
+  margin: 10px 0 0;
+}
+
+#ai-ml-threat-fundamentals > p:not(.lesson-answer-lead) {
+  max-width: 90ch;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-pipeline {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+  margin: 20px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-pipeline li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  min-height: 104px;
+  padding: 12px;
+  border: 1px solid #dedbea;
+  border-top: 3px solid var(--orange);
+  background: #fff;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-pipeline li:not(:last-child)::after {
+  position: absolute;
+  z-index: 1;
+  top: 43px;
+  right: -10px;
+  color: var(--green);
+  content: "→";
+  font-size: 15px;
+  font-weight: 900;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-pipeline li > span {
+  color: var(--green);
+  font: 800 9px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .08em;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-pipeline strong {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-pipeline small {
+  color: #696578;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-accordions {
+  gap: 10px;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-table-wrap {
+  max-width: 100%;
+  margin-block: 12px 20px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-table {
+  min-width: 820px;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-table caption {
+  padding: 0 0 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+  text-align: left;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-table th,
+#ai-ml-threat-fundamentals .ai-threat-table td {
+  vertical-align: top;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-table td:first-child {
+  min-width: 150px;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-contrast {
+  margin-block: 18px 22px;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-contrast .lesson-card,
+#ai-ml-threat-fundamentals .ai-threat-cia .lesson-card {
+  min-height: 0;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-cia {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 12px;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-cia h4 {
+  margin: 0 0 7px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-cia p {
+  margin: 0;
+  color: #696578;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#ai-ml-threat-fundamentals .ai-threat-reference-list {
+  display: grid;
+  gap: 10px;
+  padding-left: 22px;
+  color: #575365;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+#ai-ml-threat-fundamentals .lesson-answer > h3 {
+  margin: 22px 0 10px;
+  color: var(--ink);
+  font-size: 19px;
+}
+
+#ai-ml-threat-fundamentals .lesson-answer > h3:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 950px) {
+  #ai-ml-threat-fundamentals .ai-threat-pipeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #ai-ml-threat-fundamentals .ai-threat-pipeline li::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  #ai-ml-threat-fundamentals .ai-threat-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #ai-ml-threat-fundamentals .ai-threat-cia {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  #ai-ml-threat-fundamentals .ai-threat-pipeline {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  #ai-ml-threat-fundamentals .ai-threat-pipeline li {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,393 @@
+#llm-architecture {
+  --llm-arch-bg: #17152f;
+  --llm-arch-panel: #211e3c;
+  --llm-arch-border: #504b68;
+  --llm-arch-text: #f5f2ff;
+  --llm-arch-muted: #b8b3cb;
+  --llm-arch-gray: #aaa6b8;
+  --llm-arch-purple: #b5a0ff;
+  --llm-arch-teal: #69d6bb;
+  --llm-arch-orange: #ff8a53;
+  --llm-arch-gray-fill: #343148;
+  --llm-arch-purple-fill: #332b50;
+  --llm-arch-teal-fill: #203d3d;
+}
+
+#llm-architecture .llm-architecture-shell {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding: clamp(14px, 2.5vw, 24px);
+  border: 1px solid var(--llm-arch-border);
+  border-top: 3px solid var(--orange);
+  background: var(--llm-arch-bg);
+  color: var(--llm-arch-text);
+}
+
+#llm-architecture .llm-architecture-start {
+  padding: 2px 0 14px;
+  border-bottom: 1px solid var(--llm-arch-border);
+}
+
+#llm-architecture .llm-architecture-start-label {
+  margin: 0 0 10px;
+  color: var(--llm-arch-orange);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#llm-architecture .llm-architecture-quickflow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#llm-architecture .llm-architecture-quickflow li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: start;
+  gap: 3px 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--llm-arch-border);
+  background: var(--llm-arch-panel);
+}
+
+#llm-architecture .llm-architecture-quickflow li > span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--llm-arch-orange);
+  color: var(--llm-arch-bg);
+  font-size: 12px;
+  font-weight: 900;
+  grid-row: span 2;
+}
+
+#llm-architecture .llm-architecture-quickflow strong {
+  align-self: center;
+  font-size: 12px;
+}
+
+#llm-architecture .llm-architecture-quickflow small {
+  grid-column: 2;
+  color: var(--llm-arch-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#llm-architecture .llm-architecture-start-hint {
+  margin: 10px 0 0;
+  color: var(--llm-arch-muted);
+  font-size: 12px;
+}
+
+#llm-architecture .llm-architecture-scenarios,
+#llm-architecture .llm-architecture-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#llm-architecture .llm-architecture-shell button {
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--llm-arch-border);
+  border-radius: 0;
+  background: var(--llm-arch-panel);
+  color: var(--llm-arch-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+
+#llm-architecture .llm-architecture-shell button:hover:not(:disabled) {
+  border-color: var(--llm-arch-orange);
+}
+
+#llm-architecture .llm-architecture-shell button:focus-visible,
+#llm-architecture .llm-node:focus-visible {
+  outline: 3px solid var(--llm-arch-orange);
+  outline-offset: 3px;
+}
+
+#llm-architecture .llm-architecture-scenario[aria-pressed="true"] {
+  border-color: var(--llm-arch-orange);
+  background: #3a2a3a;
+  color: #fff;
+}
+
+#llm-architecture .llm-architecture-shell button:disabled {
+  opacity: .46;
+  cursor: not-allowed;
+}
+
+#llm-architecture .llm-architecture-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--llm-arch-muted);
+  font-size: 12px;
+}
+
+#llm-architecture .llm-architecture-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#llm-architecture .llm-architecture-arrow-key b {
+  color: var(--llm-arch-text);
+  font-size: 16px;
+  line-height: 1;
+}
+
+#llm-architecture .llm-architecture-map-hint {
+  display: none;
+  margin: -5px 0 0;
+  color: var(--llm-arch-muted);
+  font-size: 11px;
+}
+
+#llm-architecture .llm-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+#llm-architecture .llm-legend-gray { background: var(--llm-arch-gray); }
+#llm-architecture .llm-legend-purple { background: var(--llm-arch-purple); }
+#llm-architecture .llm-legend-teal { background: var(--llm-arch-teal); }
+
+#llm-architecture .llm-architecture-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+#llm-architecture .llm-architecture-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+#llm-architecture .llm-zone-label {
+  fill: var(--llm-arch-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+#llm-architecture .llm-operations-border {
+  fill: none;
+  stroke: var(--llm-arch-border);
+  stroke-dasharray: 5 4;
+  stroke-width: 1;
+}
+
+#llm-architecture .llm-architecture-arrow {
+  fill: none;
+  stroke: #8c879f;
+  stroke-width: 1.4;
+  opacity: .68;
+  transition: opacity 200ms ease, stroke 200ms ease, stroke-width 200ms ease;
+}
+
+#llm-architecture .llm-architecture-arrow.is-active {
+  stroke: var(--llm-arch-orange);
+  stroke-width: 2.2;
+  opacity: 1;
+}
+
+#llm-architecture .llm-node {
+  cursor: pointer;
+  opacity: .92;
+  transition: opacity 200ms ease;
+}
+
+#llm-architecture .llm-node rect {
+  stroke-width: 1;
+  transition: stroke-width 200ms ease, filter 200ms ease;
+}
+
+#llm-architecture .llm-node--gray rect {
+  fill: var(--llm-arch-gray-fill);
+  stroke: var(--llm-arch-gray);
+}
+
+#llm-architecture .llm-node--purple rect {
+  fill: var(--llm-arch-purple-fill);
+  stroke: var(--llm-arch-purple);
+}
+
+#llm-architecture .llm-node--teal rect {
+  fill: var(--llm-arch-teal-fill);
+  stroke: var(--llm-arch-teal);
+}
+
+#llm-architecture .llm-node-title {
+  fill: var(--llm-arch-text);
+  font-size: 10px;
+  font-weight: 800;
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+#llm-architecture .llm-node-subtitle {
+  fill: var(--llm-arch-muted);
+  font-size: 8px;
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+#llm-architecture .llm-node:hover,
+#llm-architecture .llm-node.is-active,
+#llm-architecture .llm-node.is-visited {
+  opacity: 1;
+}
+
+#llm-architecture .llm-node.is-active rect {
+  stroke-width: 2.8;
+  filter: brightness(1.18);
+}
+
+#llm-architecture .llm-node.is-visited:not(.is-active) {
+  opacity: .82;
+}
+
+#llm-architecture .llm-node.is-dimmed {
+  opacity: .36;
+}
+
+#llm-architecture .llm-node:focus-visible {
+  outline: none;
+}
+
+#llm-architecture .llm-node:focus-visible rect {
+  stroke: var(--llm-arch-orange);
+  stroke-width: 3;
+}
+
+#llm-architecture .llm-architecture-info {
+  padding: 16px;
+  border: 1px solid var(--llm-arch-border);
+  background: var(--llm-arch-panel);
+}
+
+#llm-architecture .llm-architecture-info-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+}
+
+#llm-architecture .llm-architecture-info h3 {
+  margin: 0;
+  color: var(--llm-arch-text);
+  font-size: 17px;
+}
+
+#llm-architecture .llm-architecture-info-heading p {
+  margin: 0;
+  color: var(--llm-arch-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#llm-architecture .llm-architecture-info-grid {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+#llm-architecture .llm-architecture-info-grid > div {
+  display: grid;
+  grid-template-columns: minmax(88px, 112px) minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--llm-arch-border);
+}
+
+#llm-architecture .llm-architecture-info-grid > div[hidden] {
+  display: none !important;
+}
+
+#llm-architecture .llm-architecture-info-grid dt {
+  color: var(--llm-arch-muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+#llm-architecture .llm-architecture-info-grid dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--llm-arch-text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#llm-architecture .llm-architecture-info-grid code {
+  color: var(--llm-arch-teal);
+  font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+#llm-architecture .llm-architecture-controls {
+  justify-content: flex-end;
+}
+
+@media (max-width: 560px) {
+  #llm-architecture .llm-architecture-shell {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  #llm-architecture .llm-architecture-scenarios button {
+    flex: 1 1 125px;
+  }
+
+  #llm-architecture .llm-architecture-map-hint {
+    display: block;
+  }
+
+  #llm-architecture .llm-architecture-svg {
+    min-width: 640px;
+  }
+
+  #llm-architecture .llm-architecture-info-grid > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+
+@media (max-width: 700px) {
+  #llm-architecture .llm-architecture-quickflow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  #llm-architecture .llm-architecture-quickflow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #llm-architecture .llm-architecture-shell button,
+  #llm-architecture .llm-architecture-arrow,
+  #llm-architecture .llm-node,
+  #llm-architecture .llm-node rect {
+    transition: none;
+  }
+}
